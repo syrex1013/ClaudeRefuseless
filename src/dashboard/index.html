@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Claude Clarity · Local monitor</title>
+    <link rel="stylesheet" href="/dashboard/styles.css" />
+    <script type="module" src="/dashboard/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">LOCAL MESSAGES GATEWAY</p>
+          <h1>Claude Clarity<span> / monitor</span></h1>
+        </div>
+        <p id="connection" role="status">Connecting</p>
+      </header>
+      <section id="cards" aria-label="Proxy metrics"></section>
+      <section class="graphs">
+        <article>
+          <h2>Average refusal risk <small>recent requests</small></h2>
+          <canvas
+            id="risk"
+            role="img"
+            aria-label="Average refusal risk over recent requests"
+          ></canvas>
+        </article>
+        <article>
+          <h2>Request outcomes <small>recent requests</small></h2>
+          <canvas
+            id="outcomes"
+            role="img"
+            aria-label="Refusals and successful completions over recent requests"
+          ></canvas>
+          <p class="legend">Blue: completed · Orange: refusal encountered</p>
+        </article>
+      </section>
+      <section class="activity">
+        <div class="section-heading">
+          <h2>Recent activity</h2>
+          <span>Newest first · 200 retained</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Request ID</th>
+                <th>Model</th>
+                <th>Risk</th>
+                <th>Rewrite</th>
+                <th>Refusal</th>
+                <th>Retry</th>
+                <th>Fallback</th>
+                <th>Latency</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="events">
+              <tr>
+                <td colspan="10">Waiting for requests</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <footer>
+        Loopback only · In-memory statistics · No prompt text by default
+      </footer>
+    </main>
+  </body>
+</html>

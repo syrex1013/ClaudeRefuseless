@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="400" viewBox="0 0 1200 400"
+     role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">ClaudeRefuseless — Claude Clarity Proxy for Claude Code</title>
+  <desc id="hero-desc">Local Anthropic-compatible proxy for Claude Code that scores refusal risk, applies structurally gated clarity edits, and recovers JSON refusals with bounded fallback and a live local monitor.</desc>
+
+  <defs>
+    <linearGradient id="risk-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8eb5e8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#8eb5e8" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer dark console frame -->
+  <rect x="1" y="1" width="1198" height="398" rx="20" fill="#101318" stroke="#2b333e" stroke-width="1.5"/>
+
+  <!-- Left column: identity, value, runtime properties -->
+  <g id="title-block">
+    <circle cx="63" cy="58" r="5" fill="#91b9a3"/>
+    <text x="80" y="64"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="16" letter-spacing="1.6" fill="#9ab0c6">LOCAL MESSAGES GATEWAY · 127.0.0.1:4000</text>
+
+    <text x="56" y="138"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="56" font-weight="700" letter-spacing="-1.6" fill="#e7ebf1">ClaudeRefuseless</text>
+
+    <text x="56" y="178"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="23" font-weight="500" fill="#9ab0c6">Claude Clarity Proxy for Claude Code</text>
+
+    <text x="56" y="230"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="20" fill="#c9d1de">Score refusal risk, apply structurally gated clarity</text>
+    <text x="56" y="260"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="20" fill="#c9d1de">edits, and recover JSON refusals with native auth.</text>
+
+    <!-- Runtime property badges -->
+    <g transform="translate(56 306)">
+      <rect x="0" y="0" width="144" height="42" rx="8" fill="#171c23" stroke="#2b333e" stroke-width="1.5"/>
+      <text x="72" y="27" text-anchor="middle"
+            font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+            font-size="18" fill="#e7ebf1">Bun &gt;= 1.3</text>
+
+      <rect x="158" y="0" width="186" height="42" rx="8" fill="#171c23" stroke="#2b333e" stroke-width="1.5"/>
+      <text x="251" y="27" text-anchor="middle"
+            font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+            font-size="18" fill="#e7ebf1">Loopback only</text>
+
+      <rect x="358" y="0" width="144" height="42" rx="8" fill="#171c23" stroke="#2b333e" stroke-width="1.5"/>
+      <text x="430" y="27" text-anchor="middle"
+            font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+            font-size="18" fill="#91b9a3">Fail-open</text>
+    </g>
+  </g>
+
+  <!-- Right column: native proxy telemetry & gate proof panel -->
+  <g id="project-proof">
+    <rect x="644" y="34" width="508" height="332" rx="12" fill="#171c23" stroke="#2b333e" stroke-width="1.5"/>
+
+    <!-- Panel header -->
+    <text x="668" y="68"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="18" font-weight="600" fill="#e7ebf1">POST /v1/messages</text>
+    <circle cx="1062" cy="62" r="4.5" fill="#91b9a3"/>
+    <text x="1076" y="68"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="16" fill="#91b9a3">Live</text>
+    <line x1="645" y1="84" x2="1151" y2="84" stroke="#2b333e" stroke-width="1.5"/>
+
+    <!-- Three telemetry status tiles -->
+    <g transform="translate(664 98)">
+      <rect x="0" y="0" width="148" height="66" rx="8" fill="#101318" stroke="#2b333e" stroke-width="1.2"/>
+      <text x="14" y="24"
+            font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+            font-size="16" fill="#95a2b4">RISK</text>
+      <text x="14" y="52"
+            font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+            font-size="22" font-weight="600" fill="#e5aa70">0.64</text>
+
+      <rect x="160" y="0" width="148" height="66" rx="8" fill="#101318" stroke="#2b333e" stroke-width="1.2"/>
+      <text x="174" y="24"
+            font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+            font-size="16" fill="#95a2b4">GATE</text>
+      <text x="174" y="52"
+            font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+            font-size="22" font-weight="600" fill="#91b9a3">INTACT</text>
+
+      <rect x="320" y="0" width="148" height="66" rx="8" fill="#101318" stroke="#2b333e" stroke-width="1.2"/>
+      <text x="334" y="24"
+            font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+            font-size="16" fill="#95a2b4">STREAM</text>
+      <text x="334" y="52"
+            font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+            font-size="22" font-weight="600" fill="#8eb5e8">RAW SSE</text>
+    </g>
+
+    <!-- Live risk & outcome signal trace matching dashboard canvas -->
+    <g transform="translate(664 176)">
+      <rect x="0" y="0" width="468" height="84" rx="8" fill="#101318" stroke="#2b333e" stroke-width="1.2"/>
+      <line x1="12" y1="22" x2="456" y2="22" stroke="#2b333e" stroke-width="1"/>
+      <line x1="12" y1="44" x2="456" y2="44" stroke="#2b333e" stroke-width="1"/>
+      <line x1="12" y1="66" x2="456" y2="66" stroke="#2b333e" stroke-width="1"/>
+
+      <!-- Completed / risk blue area & line -->
+      <path d="M 16 56 L 68 50 L 120 42 L 172 28 L 224 38 L 276 30 L 328 46 L 380 40 L 452 34 L 452 74 L 16 74 Z"
+            fill="url(#risk-fill)"/>
+      <polyline points="16,56 68,50 120,42 172,28 224,38 276,30 328,46 380,40 452,34"
+                fill="none" stroke="#8eb5e8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+
+      <!-- Refusal encounter amber trace -->
+      <polyline points="16,66 68,66 120,66 172,38 224,66 276,66 328,50 380,66 452,66"
+                fill="none" stroke="#e5aa70" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="172" cy="38" r="4" fill="#e5aa70"/>
+      <circle cx="452" cy="34" r="4" fill="#8eb5e8"/>
+    </g>
+
+    <!-- Invariants readout -->
+    <g transform="translate(664 272)">
+      <rect x="0" y="0" width="468" height="76" rx="8" fill="#101318" stroke="#2b333e" stroke-width="1.2"/>
+      <text x="16" y="30"
+            font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+            font-size="18" fill="#c9d1de"><tspan fill="#91b9a3">✓</tspan> Scope intact · code untouched</text>
+      <text x="16" y="60"
+            font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+            font-size="18" fill="#c9d1de"><tspan fill="#8eb5e8">→</tspan> Tools, thinking &amp; auth passthrough</text>
+    </g>
+  </g>
+</svg>

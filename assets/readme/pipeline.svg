@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="500" viewBox="0 0 1200 500"
+     role="img" aria-labelledby="pipe-title pipe-desc">
+  <title id="pipe-title">ClaudeRefuseless Request Lifecycle and Fail-Open Pipeline</title>
+  <desc id="pipe-desc">Three-stage architecture diagram showing bounded context extraction and redaction, advisory refusal classification, structurally gated clarity normalization above 0.40 risk, transparent Anthropic API forwarding, raw SSE streaming passthrough, and bounded JSON refusal retry and fallback.</desc>
+
+  <defs>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#95a2b4"/>
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#91b9a3"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#8eb5e8"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#e5aa70"/>
+    </marker>
+  </defs>
+
+  <!-- Outer container -->
+  <rect x="1" y="1" width="1198" height="498" rx="20" fill="#101318" stroke="#2b333e" stroke-width="1.5"/>
+
+  <!-- Header bar -->
+  <text x="48" y="48"
+        font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+        font-size="16" letter-spacing="1.6" fill="#9ab0c6">REQUEST LIFECYCLE</text>
+  <text x="266" y="49"
+        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+        font-size="22" font-weight="600" fill="#e7ebf1">Fail-open preprocessing &amp; bounded recovery</text>
+  <text x="1152" y="48" text-anchor="end"
+        font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+        font-size="16" fill="#95a2b4">POST /v1/messages</text>
+  <line x1="48" y1="68" x2="1152" y2="68" stroke="#2b333e" stroke-width="1.2"/>
+
+  <!-- Row 1: Preprocessing stages -->
+  <g id="stage-preprocess">
+    <!-- 1. Context & Redact -->
+    <rect x="48" y="92" width="312" height="92" rx="10" fill="#171c23" stroke="#2b333e" stroke-width="1.5"/>
+    <text x="68" y="128"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="21" font-weight="600" fill="#e7ebf1">1. Extract &amp; Redact</text>
+    <text x="68" y="160"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="18" fill="#95a2b4">16k cap · strip refusals</text>
+
+    <!-- Connector 1 -> 2 -->
+    <line x1="360" y1="138" x2="438" y2="138" stroke="#95a2b4" stroke-width="2" marker-end="url(#arrow-muted)"/>
+
+    <!-- 2. Advisory Classifier -->
+    <rect x="444" y="92" width="312" height="92" rx="10" fill="#171c23" stroke="#8eb5e8" stroke-width="1.5"/>
+    <text x="464" y="128"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="21" font-weight="600" fill="#e7ebf1">2. Risk Classifier</text>
+    <text x="464" y="160"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="18" fill="#8eb5e8">Advisory · never blocks</text>
+
+    <!-- Connector 2 -> 3 (risk >= 0.40) -->
+    <line x1="756" y1="138" x2="834" y2="138" stroke="#e5aa70" stroke-width="2" marker-end="url(#arrow-amber)"/>
+    <text x="795" y="124" text-anchor="middle"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="16" fill="#e5aa70">≥0.40</text>
+
+    <!-- 3. Clarity Gate -->
+    <rect x="840" y="92" width="312" height="92" rx="10" fill="#171c23" stroke="#e5aa70" stroke-width="1.5"/>
+    <text x="860" y="128"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="21" font-weight="600" fill="#e7ebf1">3. Kilo Edit + Gate</text>
+    <text x="860" y="160"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="18" fill="#e5aa70">Scope only · ≥0.72 recheck</text>
+  </g>
+
+  <!-- Vertical connectors Row 1 -> Row 2 -->
+  <line x1="600" y1="184" x2="600" y2="226" stroke="#91b9a3" stroke-width="2" marker-end="url(#arrow-sage)"/>
+  <text x="586" y="212" text-anchor="end"
+        font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+        font-size="18" fill="#91b9a3">&lt; 0.40 original</text>
+
+  <line x1="996" y1="184" x2="996" y2="226" stroke="#e5aa70" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <text x="982" y="212" text-anchor="end"
+        font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+        font-size="18" fill="#e5aa70">validated or original</text>
+
+  <!-- Row 2: Upstream Anthropic Messages API bar -->
+  <g id="stage-upstream">
+    <rect x="48" y="232" width="1104" height="74" rx="10" fill="#171c23" stroke="#91b9a3" stroke-width="1.8"/>
+    <text x="72" y="276"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="22" font-weight="600" fill="#e7ebf1">4. Anthropic Messages API</text>
+    <text x="380" y="276"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="18" fill="#91b9a3">Native auth · tools · thinking · count_tokens passthrough</text>
+  </g>
+
+  <!-- Vertical connectors Row 2 -> Row 3 -->
+  <line x1="312" y1="306" x2="312" y2="346" stroke="#8eb5e8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="328" y="334"
+        font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+        font-size="18" fill="#8eb5e8">SSE stream</text>
+
+  <line x1="888" y1="306" x2="888" y2="346" stroke="#e5aa70" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <text x="904" y="334"
+        font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+        font-size="18" fill="#e5aa70">JSON refusal</text>
+
+  <!-- Row 3: Response split -->
+  <g id="stage-response">
+    <!-- Left: Raw SSE passthrough -->
+    <rect x="48" y="352" width="528" height="88" rx="10" fill="#171c23" stroke="#8eb5e8" stroke-width="1.5"/>
+    <text x="72" y="388"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="21" font-weight="600" fill="#e7ebf1">Byte-Exact SSE Passthrough</text>
+    <text x="72" y="420"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="18" fill="#95a2b4">Immediate chunks · observe only (no replay)</text>
+
+    <!-- Right: JSON refusal recovery & fallback -->
+    <rect x="624" y="352" width="528" height="88" rx="10" fill="#171c23" stroke="#e5aa70" stroke-width="1.5"/>
+    <text x="648" y="388"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="21" font-weight="600" fill="#e7ebf1">Clean Retry (max 1) → Fallback</text>
+    <text x="648" y="420"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="18" fill="#95a2b4">Retry only if changed · 0–3 fallback models</text>
+  </g>
+
+  <!-- Footer invariant -->
+  <text x="600" y="476" text-anchor="middle"
+        font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+        font-size="18" fill="#95a2b4">Errors, timeouts, secret prompts, or rejected edits always fail open to the original request.</text>
+</svg>
